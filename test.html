@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProctorCode - IDE</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+
+<body class="test-page">
+    <!-- Top Bar -->
+    <header class="test-topbar">
+        <div class="topbar-left">
+            <a href="index.html" class="nav-logo">CuratedCanvas IDE</a>
+        </div>
+        <div class="topbar-center">
+            <div class="timer-badge">
+                <span class="timer-icon">⏱</span>
+                <span id="timer-display">Timer: 05:00</span>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <a href="result.html" class="btn-danger">End Test</a>
+        </div>
+    </header>
+
+    <!-- Main IDE Layout -->
+    <main>
+        <div class="ide-layout">
+            <!-- Left Sidebar Icons -->
+
+
+            <!-- Left Panel: Problem Description -->
+            <div class="problem-panel">
+                <div class="problem-header">
+                    <span class="difficulty-badge difficulty-easy">EASY</span>
+                    <span class="problem-id">Problem ID: #1001</span>
+                </div>
+                <h2 class="problem-title">Add Two Numbers</h2>
+                <div class="problem-content">
+                    <p>Write a Python program to add two numbers <strong>20</strong> and <strong>30</strong> and print the result.</p>
+
+                    <div class="example-box">
+                        <p class="example-label">EXPECTED OUTPUT</p>
+                        <pre>50</pre>
+                    </div>
+
+                    <h3>Requirements:</h3>
+                    <ul>
+                        <li>Use variables to store the two numbers.</li>
+                        <li>Print the sum of the two numbers.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right Panel: Code Editor -->
+            <div class="editor-panel">
+                <div class="editor-toolbar">
+                    <div class="editor-toolbar-left">
+                        <select id="language">
+                            <option value="71">Python 3.10</option>
+                            <option value="54">C++</option>
+                            <option value="62">Java</option>
+                            <option value="63">JavaScript</option>
+                        </select>
+                    </div>
+                    <div class="editor-toolbar-right">
+                        <button id="run-btn" class="btn-run">▶ Run Code</button>
+                    </div>
+                </div>
+
+                <textarea id="code-editor" spellcheck="false" placeholder="Write your code here..."># Write your code here
+</textarea>
+
+                <!-- Console Output -->
+                <div class="console-section">
+                    <div class="console-header">
+                        <span class="console-title">CONSOLE OUTPUT</span>
+                        <span class="console-status">● READY</span>
+                    </div>
+                    <pre id="output-box">> Waiting for code execution...</pre>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Violation Warning Overlay -->
+    <div class="violations-box">
+        <h2>Violation Warning</h2>
+        <p id="violation-message">We detected a copy paste Violation.</p>
+        <p>Warning: test will terminate after <span id="attemptleft-count">3</span> violations.</p>
+        <button class="dismiss-btn">Dismiss</button>
+    </div>
+
+    <!-- Terminate Test Overlay -->
+    <div class="terminate-test">
+        <h2>Test Terminated</h2>
+        <p>Your test has been terminated due to multiple violations.</p>
+        <a href="result.html" class="btn-danger">End Test</a>
+    </div>
+
+    <!-- Warning Overlay -->
+    <div class="warning-box">
+        <h2>Warning</h2>
+        <p id="warning-message">This is a warning message.</p>
+        <button class="dismiss-btn">Dismiss</button>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        (function () {
+            let totalSeconds = 5 * 60;
+            const timerDisplay = document.getElementById('timer-display');
+
+            const timerInterval = setInterval(() => {
+                totalSeconds--;
+                const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+                const seconds = String(totalSeconds % 60).padStart(2, '0');
+                timerDisplay.textContent = 'Timer: ' + minutes + ':' + seconds;
+
+                if (totalSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    window.location.href = 'result.html';
+                }
+            }, 1000);
+        })();
+    </script>
+</body>
+
+</html>
